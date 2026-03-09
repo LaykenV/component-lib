@@ -1,34 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import FloatingToolbar, { type ToolbarVariant } from './components/FloatingToolbar/FloatingToolbar'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const variants: { id: ToolbarVariant; label: string; wide?: boolean }[] = [
+  { id: 'chrome', label: 'Chrome' },
+  { id: 'monolith', label: 'Monolith' },
+  { id: 'luxe', label: 'Luxe', wide: true },
+  { id: 'fab', label: 'FAB' },
+  { id: 'nebula', label: 'Nebula', wide: true },
+]
 
+function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="showcase">
+      <header className="showcase-header">
+        <h1>Floating <span>Toolbar</span></h1>
+        <p>5 variants — metallic ring indicator</p>
+      </header>
+
+      <div className="showcase-grid">
+        {variants.map((v, i) => (
+          <div key={v.id} className={`showcase-cell${v.wide ? ' showcase-cell--wide' : ''}`}>
+            <span className="variant-label">
+              <span className="variant-index">0{i + 1}</span>
+              {v.label}
+            </span>
+            <FloatingToolbar variant={v.id} />
+          </div>
+        ))}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 

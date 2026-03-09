@@ -1,0 +1,383 @@
+/* ============================================
+   FLOATING TOOLBAR — BASE + 5 VARIANTS
+   ============================================ */
+
+/* ---------- Film grain overlay ---------- */
+.toolbar-scene::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* ---------- Ambient glow (default: gold) ---------- */
+.toolbar-scene::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 600px 300px at 50% 80%, rgba(232, 175, 72, 0.06) 0%, transparent 70%);
+}
+
+/* ---------- Scene layout ---------- */
+.toolbar-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  position: relative;
+}
+
+/* ---------- Toolbar wrapper ---------- */
+.floating-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 16px 64px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  z-index: 10;
+}
+
+/* ---------- Nav button ---------- */
+.nav-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  border-radius: 12px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+/* Dock variant: size driven by motion style */
+.nav-btn--dock {
+  width: auto;
+  height: auto;
+}
+
+.nav-btn:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-btn.active {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ---------- Divider ---------- */
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Vertical divider override */
+.floating-toolbar--vertical .nav-divider {
+  width: 24px;
+  height: 1px;
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  border-radius: 12px;
+  margin-left: 2px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  align-self: center;
+}
+
+.floating-toolbar--vertical .theme-toggle {
+  margin-left: 0;
+  margin-top: 2px;
+}
+
+.theme-toggle:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.theme-icon-wrapper {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.theme-icon-wrapper > * {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   RING INDICATOR — fixed size, slides to center
+   ============================================ */
+
+.indicator-glow {
+  position: absolute;
+  z-index: 1;
+  border-radius: 12px;
+  background: #e8af48;
+  opacity: 0.15;
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.indicator-clip {
+  position: absolute;
+  z-index: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.indicator-gradient {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  animation: spin-ring 10s linear infinite;
+}
+
+/* GOLD */
+.indicator-gradient--gold {
+  background: conic-gradient(
+    from 0deg,
+    #533517 0%,
+    #7a5228 5%,
+    #c49746 12%,
+    #feeaa5 19%,
+    #c49746 21%,
+    #ffffff 22%, #ffffff 24%,
+    #ffc0cb 24.75%,
+    #c49746 26%,
+    #feeaa5 33%,
+    #c49746 38%,
+    #a8d4ff 39%,
+    #ffffff 40%, #ffffff 42%,
+    #feeaa5 43%,
+    #c49746 46%,
+    #533517 50%,
+    #533517 50%,
+    #7a5228 55%,
+    #c49746 62%,
+    #feeaa5 69%,
+    #c49746 71%,
+    #ffffff 72%, #ffffff 74%,
+    #ffc0cb 74.75%,
+    #c49746 76%,
+    #feeaa5 83%,
+    #c49746 88%,
+    #a8d4ff 89%,
+    #ffffff 90%, #ffffff 92%,
+    #feeaa5 93%,
+    #c49746 96%,
+    #533517 100%
+  );
+}
+
+/* SILVER */
+.indicator-gradient--silver {
+  background: conic-gradient(
+    from 0deg,
+    #1a1a22 0%,
+    #3a3a48 5%,
+    #8a8a9a 12%,
+    #d4d4e0 19%,
+    #8a8a9a 21%,
+    #ffffff 22%, #ffffff 24%,
+    #b8c8e8 24.75%,
+    #8a8a9a 26%,
+    #d4d4e0 33%,
+    #8a8a9a 38%,
+    #d0c0f0 39%,
+    #ffffff 40%, #ffffff 42%,
+    #d4d4e0 43%,
+    #8a8a9a 46%,
+    #1a1a22 50%,
+    #1a1a22 50%,
+    #3a3a48 55%,
+    #8a8a9a 62%,
+    #d4d4e0 69%,
+    #8a8a9a 71%,
+    #ffffff 72%, #ffffff 74%,
+    #b8c8e8 74.75%,
+    #8a8a9a 76%,
+    #d4d4e0 83%,
+    #8a8a9a 88%,
+    #d0c0f0 89%,
+    #ffffff 90%, #ffffff 92%,
+    #d4d4e0 93%,
+    #8a8a9a 96%,
+    #1a1a22 100%
+  );
+}
+
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.indicator-plate {
+  position: absolute;
+  inset: 2px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* ============================================
+   VARIANT 1: CHROME (horizontal, silver)
+   ============================================ */
+.toolbar-scene--chrome::after {
+  background: radial-gradient(ellipse 600px 300px at 50% 80%, rgba(160, 170, 200, 0.06) 0%, transparent 70%);
+}
+
+.toolbar-scene--chrome .indicator-glow {
+  background: #9a9aaa;
+}
+
+/* ============================================
+   VARIANT 2: MONOLITH (vertical, gold)
+   ============================================ */
+.toolbar-scene--monolith .floating-toolbar {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ============================================
+   VARIANT 3: LUXE (horizontal, gold)
+   ============================================ */
+/* Uses all base styles */
+
+/* ============================================
+   VARIANT 4: FAB (horizontal + nested sub-dock)
+   ============================================ */
+
+/* Wrapper holds sub-dock + main dock in a column */
+.fab-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 10;
+}
+
+/* Sub-dock grows upward, visually connected to the main dock */
+.fab-subdock {
+  overflow: hidden;
+  /* Align to the right edge so it sits above the action button */
+  align-self: flex-end;
+}
+
+.fab-subdock-inner {
+  padding: 8px;
+  padding-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: none;
+  box-shadow:
+    0 -8px 32px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Main toolbar in FAB mode */
+.fab-toolbar {
+  align-items: center;
+}
+
+/* When expanded, remove top-right radius to connect with sub-dock */
+.fab-toolbar--expanded {
+  border-top-right-radius: 0;
+}
+
+.fab-trigger {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fab-trigger:hover {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.subdock-btn {
+  width: 42px;
+  height: 42px;
+}
+
+.subdock-toggle {
+  margin-left: 0;
+}
+
+.fab-divider {
+  width: 24px;
+  height: 1px;
+}
+
+/* ============================================
+   VARIANT 5: NEBULA (horizontal, gold + bg glow)
+   ============================================ */
+.toolbar-scene--nebula::after {
+  background:
+    radial-gradient(ellipse 500px 250px at 50% 80%, rgba(120, 80, 200, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 200px at 50% 80%, rgba(232, 175, 72, 0.06) 0%, transparent 60%);
+}
+
+.toolbar-scene--nebula .floating-toolbar {
+  box-shadow:
+    0 16px 64px rgba(0, 0, 0, 0.35),
+    0 4px 16px rgba(120, 80, 200, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
